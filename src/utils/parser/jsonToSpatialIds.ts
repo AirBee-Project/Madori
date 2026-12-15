@@ -1,7 +1,8 @@
-import { RangeId } from "@airbee-project/spatial-id/spatial-id";
+import { RangeId, ZoomLevel } from "@airbee-project/spatial-id/spatial-id";
 import type { JsonLayerData, JsonSpatialId } from "../../stores/jsonLayerStore";
 import {
   JsonFileSchema,
+  type JsonIdType,
   type JsonValueType,
 } from "../../types/json/jsonSchema";
 import { createCategoricalColorScale } from "../color/categorical";
@@ -10,14 +11,32 @@ import { createHeatmapColorScale } from "../color/heatmap";
 //アップロードされたJSONファイルをJsonLayerData型に変換
 
 /**
- * JSONの 1〜2 要素配列を RangeId が扱う number | [number, number] に変換する
- * [n]      → n
- * [s, e]   → [s, e]
+ * JSONの 1〜2 要素配列を RangeId が扱う number | [number, number] に変換する。
+ * 省いた軸はスキーマどおりその軸の全範囲にする
  */
-function toIndexValue(arr: number[] | undefined): number | [number, number] {
-  if (!arr || arr.length === 0) return 0;
-  if (arr.length === 1) return arr[0];
-  return [arr[0], arr[1]];
+function toIndexValue(
+  arr: number[] | undefined,
+  whole: [number, number],
+): number | [number, number] {
+  if (!arr) return whole;
+  return arr.length === 1 ? arr[0] : [arr[0], arr[1]];
+}
+
+/** JSON の 1 件を RangeId にする。範囲の上限はライブラリのズームレベルから求める */
+function toRangeId(idObj: JsonIdType): RangeId {
+  const zoom = ZoomLevel.create(idObj.z);
+  const xy: [number, number] = [0, zoom.xyMax()];
+  const id = RangeId.create(
+    idObj.z,
+    toIndexValue(idObj.f, [zoom.fMin(), zoom.fMax()]),
+    toIndexValue(idObj.x, xy),
+    toIndexValue(idObj.y, xy),
+  );
+  if (idObj.i === undefined && idObj.t === undefined) return id;
+  if (idObj.i === undefined || idObj.t === undefined) {
+    throw new Error("i と t は両方指定するか、両方省いてください。");
+  }
+  return id.timeWith(idObj.i, toIndexValue(idObj.t, [0, 0]));
 }
 
 export function jsonToSpatialIds(jsonString: string): JsonLayerData {
@@ -42,15 +61,7 @@ export function jsonToSpatialIds(jsonString: string): JsonLayerData {
       : categoricalScale(value);
 
   const jsonSpatialIds: JsonSpatialId[] = firstData.ids.map((idObj) => {
-    const f = toIndexValue(idObj.f);
-    const x = toIndexValue(idObj.x);
-    const y = toIndexValue(idObj.y);
-
-    const rangeId = RangeId.create(idObj.z, f, x, y);
-    const id =
-      idObj.i !== undefined && idObj.t !== undefined
-        ? rangeId.timeWith(idObj.i, toIndexValue(idObj.t))
-        : rangeId;
+    const id = toRangeId(idObj);
 
     if (idObj.ref < 0 || idObj.ref >= firstData.value.length) {
       throw new Error(

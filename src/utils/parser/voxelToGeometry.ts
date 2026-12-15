@@ -1,4 +1,8 @@
-import { RangeId, type SpatialId } from "@airbee-project/spatial-id/spatial-id";
+import {
+  RangeId,
+  type SpatialId,
+  ZoomLevel,
+} from "@airbee-project/spatial-id/spatial-id";
 import type { RGBAColor } from "../../types/geometry/color";
 import type { SpatialIdGroup } from "../../types/geometry/spatioTemporalId/spatialIdGroup";
 import type { VoxelGeometry } from "../../types/geometry/spatioTemporalId/voxelGeometry";
@@ -16,7 +20,7 @@ export function splitForDrawing(id: RangeId, rangeMode = true): SpatialId[] {
     const range = RangeId.create(id.z, id.f, x, id.y);
     return id.timeIsWhole() ? range : range.timeWith(id.i, id.t);
   };
-  return [part([start, 2 ** id.z - 1]), part([0, end])];
+  return [part([start, ZoomLevel.create(id.z).xyMax()]), part([0, end])];
 }
 
 export function voxelToGeometry(
