@@ -1,12 +1,12 @@
+import type { SpatialId } from "@airbee-project/spatial-id/spatial-id";
 import type { RGBAColor } from "../color";
 
 export interface VoxelGeometry {
   points: [number, number, number][];
   altitude: number;
   elevation: number;
-  voxelId: string;
+  /** 描画元の時空間 ID。表示用の文字列や時間の判定はこの ID から求める */
+  spatialId: SpatialId;
   color: RGBAColor;
-  startTime: number | null;
-  endTime: number | null;
   value?: number | string | boolean;
 }

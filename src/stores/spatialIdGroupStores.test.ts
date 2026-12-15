@@ -1,4 +1,4 @@
-import { RangeId } from "@airbee-project/kasane-client/spatial-id";
+import { RangeId } from "@airbee-project/spatial-id/spatial-id";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { SpatialIdGroup } from "../types/geometry/spatioTemporalId/spatialIdGroup";
 import { useSpatialIdGroupStore } from "./spatialIdGroupStores";

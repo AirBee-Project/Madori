@@ -1,4 +1,4 @@
-import type { RangeId } from "@airbee-project/kasane-client/spatial-id";
+import type { RangeId } from "@airbee-project/spatial-id/spatial-id";
 import { create } from "zustand";
 import type { RGBAColor } from "../types/geometry/color";
 import type { JsonValueType } from "../types/json/jsonSchema";

@@ -1,3 +1,4 @@
+import { RangeId } from "@airbee-project/spatial-id/spatial-id";
 import { describe, expect, it } from "vitest";
 import type { Line } from "../types/geometry/line";
 import type { Point } from "../types/geometry/point";
@@ -111,10 +112,9 @@ describe("focusHelper", () => {
           ],
           altitude: 10,
           elevation: 5,
-          voxelId: "v1",
+          // 60 秒間隔の 100 番目: 6000〜6060 秒
+          spatialId: RangeId.create(10, 0, 0, 0).timeWith(60, 100),
           color: { r: 0, g: 0, b: 0, a: 255 },
-          startTime: 6000,
-          endTime: 6100,
         },
         {
           points: [
@@ -126,10 +126,9 @@ describe("focusHelper", () => {
           ],
           altitude: 20,
           elevation: 5,
-          voxelId: "v2",
+          // 100 秒間隔の 50 番目: 5000〜5100 秒
+          spatialId: RangeId.create(10, 0, 0, 0).timeWith(100, 50),
           color: { r: 0, g: 0, b: 0, a: 255 },
-          startTime: 5000,
-          endTime: 5100,
         },
       ];
 

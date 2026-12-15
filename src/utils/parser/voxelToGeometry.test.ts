@@ -1,4 +1,4 @@
-import { RangeId } from "@airbee-project/kasane-client/spatial-id";
+import { RangeId } from "@airbee-project/spatial-id/spatial-id";
 import { describe, expect, it } from "vitest";
 import type { RGBAColor } from "../../types/geometry/color";
 import {
@@ -40,8 +40,8 @@ describe("voxelToGeometry", () => {
     expect(geom.points[0][0]).toBeCloseTo(-144.4921875, 5);
     expect(geom.altitude).toBe(163840);
     expect(geom.elevation).toBe(32768);
-    expect([geom.startTime, geom.endTime]).toEqual([6000, 6060]);
-    expect(geom.voxelId).toBe("10/5/100/200_60/100");
+    expect(geom.spatialId.toString()).toBe("10/5/100/200_60/100");
+    expect(geom.spatialId.secondsRange()).toEqual([6000, 6060]);
   });
 
   it("範囲は全体の外側を囲む", () => {
@@ -53,7 +53,7 @@ describe("voxelToGeometry", () => {
     expect(geom.points[0][0]).toBeCloseTo(-144.140625, 5);
     expect(geom.altitude).toBe(32768);
     expect(geom.elevation).toBe(65536);
-    expect([geom.startTime, geom.endTime]).toEqual([null, null]);
+    expect(geom.spatialId.timeIsWhole()).toBe(true);
   });
 });
 
@@ -67,7 +67,7 @@ describe("spatialIdGroupToGeometries", () => {
       color: red,
       spatialIds,
     });
-    expect(first[0]?.voxelId).toBe("10/5/100/200");
+    expect(first[0]?.spatialId.toString()).toBe("10/5/100/200");
     expect(second[0]?.color).toEqual(red);
     expect(second[0]?.points).toEqual(first[0]?.points);
   });

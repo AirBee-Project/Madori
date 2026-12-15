@@ -127,8 +127,7 @@ export default function MapContainer() {
   const voxelLayers = useMemo(() => {
     return allGeometriesMap.map(({ group, geometries }) => {
       const filteredGeometries = geometries.filter((geom) => {
-        if (geom.startTime === null || geom.endTime === null) return true;
-        return geom.startTime <= currentTime && currentTime <= geom.endTime;
+        return geom.spatialId.timeContains(currentTime);
       });
       return generateVoxelLayer(
         group.id,
@@ -148,8 +147,7 @@ export default function MapContainer() {
   const jsonLayer = useMemo(() => {
     if (!jsonData || !jsonVisible || jsonGeometries.length === 0) return null;
     const filteredJsonGeometries = jsonGeometries.filter((geom) => {
-      if (geom.startTime === null || geom.endTime === null) return true;
-      return geom.startTime <= currentTime && currentTime <= geom.endTime;
+      return geom.spatialId.timeContains(currentTime);
     });
     return generateJsonVoxelLayer(
       "json-layer",
@@ -205,15 +203,15 @@ export default function MapContainer() {
           hoveredVoxelIdRef.current = null;
           return;
         }
-        hoveredVoxelIdRef.current = object?.voxelId || null;
+        hoveredVoxelIdRef.current = object?.spatialId?.toString() ?? null;
       }}
       getTooltip={({ object }) => {
         if (!pickable) return null;
-        if (!object?.voxelId) return null;
+        if (!object?.spatialId) return null;
         if (object.value !== undefined) {
-          return `${object.voxelId} | ${object.value}`;
+          return `${object.spatialId} | ${object.value}`;
         }
-        return `${object.voxelId}`;
+        return `${object.spatialId}`;
       }}
     >
       <MapGL

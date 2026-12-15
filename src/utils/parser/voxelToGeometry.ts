@@ -1,7 +1,4 @@
-import {
-  RangeId,
-  type SpatialId,
-} from "@airbee-project/kasane-client/spatial-id";
+import { RangeId, type SpatialId } from "@airbee-project/spatial-id/spatial-id";
 import type { RGBAColor } from "../../types/geometry/color";
 import type { SpatialIdGroup } from "../../types/geometry/spatioTemporalId/spatialIdGroup";
 import type { VoxelGeometry } from "../../types/geometry/spatioTemporalId/voxelGeometry";
@@ -31,7 +28,6 @@ export function voxelToGeometry(
   const [west, east] = [nw.longitude, ne.longitude];
   const [north, south] = [nw.latitude, sw.latitude];
   const [bottom, top] = [nw.altitude, nwTop.altitude];
-  const [startTime, endTime] = id.timeIsWhole() ? [null, null] : id.timeRange();
   return {
     points: [
       [east, north, bottom],
@@ -42,10 +38,8 @@ export function voxelToGeometry(
     ],
     altitude: bottom,
     elevation: top - bottom,
-    voxelId: id.toString(),
+    spatialId: id,
     color,
-    startTime,
-    endTime,
   };
 }
 
