@@ -168,8 +168,8 @@ export function calculateVoxelFocus(geometries: VoxelGeometry[]): FocusTarget {
   let hasTime = false;
 
   for (const geom of geometries) {
-    if (geom.startTime !== null) {
-      minStartTime = Math.min(minStartTime, geom.startTime);
+    if (!geom.spatialId.timeIsWhole()) {
+      minStartTime = Math.min(minStartTime, geom.spatialId.secondsRange()[0]);
       hasTime = true;
     }
   }

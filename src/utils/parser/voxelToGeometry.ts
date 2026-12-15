@@ -1,7 +1,8 @@
 import {
   RangeId,
   type SpatialId,
-} from "@airbee-project/kasane-client/spatial-id";
+  ZoomLevel,
+} from "@airbee-project/spatial-id/spatial-id";
 import type { RGBAColor } from "../../types/geometry/color";
 import type { SpatialIdGroup } from "../../types/geometry/spatioTemporalId/spatialIdGroup";
 import type { VoxelGeometry } from "../../types/geometry/spatioTemporalId/voxelGeometry";
@@ -19,7 +20,7 @@ export function splitForDrawing(id: RangeId, rangeMode = true): SpatialId[] {
     const range = RangeId.create(id.z, id.f, x, id.y);
     return id.timeIsWhole() ? range : range.timeWith(id.i, id.t);
   };
-  return [part([start, 2 ** id.z - 1]), part([0, end])];
+  return [part([start, ZoomLevel.create(id.z).xyMax()]), part([0, end])];
 }
 
 export function voxelToGeometry(
@@ -31,7 +32,6 @@ export function voxelToGeometry(
   const [west, east] = [nw.longitude, ne.longitude];
   const [north, south] = [nw.latitude, sw.latitude];
   const [bottom, top] = [nw.altitude, nwTop.altitude];
-  const [startTime, endTime] = id.timeIsWhole() ? [null, null] : id.timeRange();
   return {
     points: [
       [east, north, bottom],
@@ -42,10 +42,8 @@ export function voxelToGeometry(
     ],
     altitude: bottom,
     elevation: top - bottom,
-    voxelId: id.toString(),
+    spatialId: id,
     color,
-    startTime,
-    endTime,
   };
 }
 

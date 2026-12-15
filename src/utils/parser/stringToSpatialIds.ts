@@ -1,4 +1,4 @@
-import { RangeId } from "@airbee-project/kasane-client/spatial-id";
+import { RangeId } from "@airbee-project/spatial-id/spatial-id";
 
 export type StringToSpatialIdsError = { content: string; message: string };
 

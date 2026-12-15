@@ -5,13 +5,13 @@
     "": {
       "name": "voxel-preview",
       "dependencies": {
+        "@airbee-project/spatial-id": "github:AirBee-Project/spatial-id#ts-dist",
         "@deck.gl/core": "^9.1.11",
         "@deck.gl/geo-layers": "^9.1.11",
         "@deck.gl/layers": "^9.1.11",
         "@deck.gl/react": "^9.1.11",
         "@tabler/icons-react": "^3.31.0",
         "deck.gl": "^9.1.11",
-        "@airbee-project/kasane-client": "https://github.com/AirBee-Project/Kasane-Client-ts/releases/download/v0.10.1/airbee-project-kasane-client-0.10.1.tgz",
         "immer": "^11.1.4",
         "maplibre-gl": "^5.18.0",
         "react": "^18.3.1",
@@ -37,7 +37,7 @@
     },
   },
   "packages": {
-    "@airbee-project/kasane-client": ["@airbee-project/kasane-client@https://github.com/AirBee-Project/Kasane-Client-ts/releases/download/v0.10.1/airbee-project-kasane-client-0.10.1.tgz", { "dependencies": { "@bufbuild/protobuf": "^2.14.1", "@connectrpc/connect": "^2.1.2", "@connectrpc/connect-web": "^2.1.2" } }, "sha512-UjwSfroBczBhB98Fy76zKPv4i9+eTIxv1xaEqO+LikIjVLSOcgRwLxLFDVMhbt64J2+wO04niCzVJKD50sWS3g=="],
+    "@airbee-project/spatial-id": ["@airbee-project/spatial-id@github:AirBee-Project/spatial-id#1eb2052", {}, "AirBee-Project-spatial-id-1eb2052", "sha512-bWiwV8/f4DSI8FW6VlKV/5TFBtjxiNPJ2NaZrvKkdF8Z2PQWJqVee6PhoUBx79SEInW5xoAtUWdeJDtDXhyOVQ=="],
 
     "@amcharts/amcharts5": ["@amcharts/amcharts5@5.14.3", "", { "dependencies": { "@types/d3": "^7.0.0", "@types/d3-chord": "^3.0.0", "@types/d3-hierarchy": "3.1.1", "@types/d3-sankey": "^0.11.1", "@types/d3-shape": "^3.0.0", "@types/geojson": "^7946.0.8", "@types/polylabel": "^1.0.5", "@types/svg-arc-to-cubic-bezier": "^3.2.0", "d3": "^7.0.0", "d3-chord": "^3.0.0", "d3-force": "^3.0.0", "d3-geo": "^3.0.0", "d3-hierarchy": "^3.0.0", "d3-sankey": "^0.12.3", "d3-selection": "^3.0.0", "d3-shape": "^3.0.0", "d3-transition": "^3.0.0", "d3-voronoi-treemap": "^1.1.2", "flatpickr": "^4.6.13", "markerjs2": "^2.29.4", "pdfmake": "^0.2.2", "polylabel": "^1.1.0", "seedrandom": "^3.0.5", "svg-arc-to-cubic-bezier": "^3.2.0", "tslib": "^2.2.0" } }, "sha512-RtczG2DHz8z2x1dgHjGX+xPc2W4HL46f4CCjR4KEFkDlg0W+QK058pYTipF0DD2BNnAJRNAFA4DVuOaEpUuu7g=="],
 
@@ -103,13 +103,7 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.4.2", "", { "os": "win32", "cpu": "x64" }, "sha512-9ma7C4g8Sq3cBlRJD2yrsHXB1mnnEBdpy7PhvFrylQWQb4PoyCmPucdX7frvsSBQuFtIiKCrolPl/8tCZrKvgQ=="],
 
-    "@bufbuild/protobuf": ["@bufbuild/protobuf@2.16.0", "", {}, "sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q=="],
-
     "@carto/api-client": ["@carto/api-client@0.5.22", "", { "dependencies": { "@loaders.gl/schema": "^4.3.3", "@types/geojson": "^7946.0.16", "d3-format": "^3.1.0", "d3-scale": "^4.0.2", "h3-js": "^4.1.0", "jsep": "^1.4.0", "quadbin": "^0.4.1-alpha.0" } }, "sha512-JkScXPWoAIi+NxIafLnHYHVLayH8Ofp/eODIsqHAz0MtZH4X2iGMkQsTNJyt6+U5zmIP7Xd8DksXMkGGosDc8g=="],
-
-    "@connectrpc/connect": ["@connectrpc/connect@2.3.0", "", { "peerDependencies": { "@bufbuild/protobuf": "^2.7.0" } }, "sha512-rjAn8L9KbAZrkwiB8m1qzDsLs74hkYmwwM2iSWuxTPVOTRm/EZw31smKbQqPU50AXqJC5eKKpEnA6Uf/swQOgQ=="],
-
-    "@connectrpc/connect-web": ["@connectrpc/connect-web@2.3.0", "", { "peerDependencies": { "@bufbuild/protobuf": "^2.7.0", "@connectrpc/connect": "2.3.0" } }, "sha512-JPXOiWaVsj+ZwaXOQjwvhc0ORnkl0a1w36Qyl3j1WTuak6/VYyuWGl1Aq8I60gQfQRjsjLLFGr64tO0sjwstcg=="],
 
     "@deck.gl/aggregation-layers": ["@deck.gl/aggregation-layers@9.2.2", "", { "dependencies": { "@luma.gl/constants": "^9.2.2", "@luma.gl/shadertools": "^9.2.2", "@math.gl/core": "^4.1.0", "@math.gl/web-mercator": "^4.1.0", "d3-hexbin": "^0.2.1" }, "peerDependencies": { "@deck.gl/core": "~9.2.0", "@deck.gl/layers": "~9.2.0", "@luma.gl/core": "~9.2.2", "@luma.gl/engine": "~9.2.2" } }, "sha512-qWs3NAXzjDd3wIizP7ryTS6gJ5NThJnwfi0tmI2u8FuDr1ta01jcwwLsOxoBuQ0m+XPzCMzrbWaXQL2cCcgUPw=="],
 

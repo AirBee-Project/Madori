@@ -41,4 +41,18 @@ describe("jsonToSpatialIds", () => {
     expect(() => jsonToSpatialIds(makeJson([null]))).toThrow();
     expect(() => jsonToSpatialIds(makeJson([{ a: 1 }]))).toThrow();
   });
+
+  it("f・x・y を省くとその軸の全範囲になること", () => {
+    const json = JSON.stringify({
+      data: [{ name: "test", value: [1], ids: [{ z: 2, ref: 0 }] }],
+    });
+    expect(jsonToSpatialIds(json).ids[0].id.toString()).toBe("2/-4:3/0:3/0:3");
+  });
+
+  it("i と t の片方だけ指定するとエラーになること", () => {
+    const json = JSON.stringify({
+      data: [{ name: "test", value: [1], ids: [{ z: 2, i: 60, ref: 0 }] }],
+    });
+    expect(() => jsonToSpatialIds(json)).toThrow();
+  });
 });
